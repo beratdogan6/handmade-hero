@@ -1,0 +1,12 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+# { her zaman alt satira (fonksiyon, if, for, struct...)
+BreakBeforeBraces: Allman
+
+# Parametreler tek satira sigmiyorsa her biri ayri satira, hizali
+BinPackParameters: OnePerLine
+BinPackArguments: false
+AlignAfterOpenBracket: Align

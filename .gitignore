@@ -1,0 +1,10 @@
+# Derleme ciktilari
+build/
+
+# Visual Studio / debugger kalintilari
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.suo
+.vs/
