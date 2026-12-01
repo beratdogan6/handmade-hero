@@ -6,6 +6,9 @@ UseTab: Never
 # { her zaman alt satira (fonksiyon, if, for, struct...)
 BreakBeforeBraces: Allman
 
+# Fonksiyon tanimlarinda donus tipi ayri satirda (int CALLBACK \n WinMain(...))
+BreakAfterReturnType: AllDefinitions
+
 # Parametreler tek satira sigmiyorsa her biri ayri satira, hizali
 BinPackParameters: OnePerLine
 BinPackArguments: false
