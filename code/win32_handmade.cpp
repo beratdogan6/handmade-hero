@@ -14,10 +14,20 @@ WinMain(HINSTANCE hInstance,
         LPSTR lpCmdLine,
         int nShowCmd)
 {
-    MessageBoxA(0,
-                "This is Handmade Hero",
-                "Handmade Hero",
-                MB_OK | MB_ICONINFORMATION);
+    WNDCLASS WindowClass = {};
+
+    /*
+        UINT style;
+        WNDPROC lpfnWndProc;
+        int cbClsExtra;
+        int cbWndExtra;
+        HINSTANCE hInstance;
+        HICON hIcon;
+        HCURSOR hCursor;
+        HBRUSH hbrBackground;
+        LPCWSTR lpszMenuName;
+        LPCWSTR lpszClassName;
+    */
 
     return 0;
 }
