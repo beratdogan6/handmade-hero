@@ -9,7 +9,13 @@ BreakBeforeBraces: Allman
 # Fonksiyon tanimlarinda donus tipi ayri satirda (int CALLBACK \n WinMain(...))
 BreakAfterReturnType: AllDefinitions
 
-# Parametreler tek satira sigmiyorsa her biri ayri satira, hizali
-BinPackParameters: OnePerLine
+# Parametreler her zaman ayri satirda, hizali (sigsa bile)
+BinPackParameters: AlwaysOnePerLine
 BinPackArguments: false
 AlignAfterOpenBracket: Align
+
+# switch icinde case'ler bir kademe iceride
+IndentCaseLabels: true
+
+# switch(x), if(x), for(...) : parantezden once bosluk yok
+SpaceBeforeParens: Never

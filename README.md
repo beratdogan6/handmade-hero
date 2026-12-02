@@ -8,7 +8,7 @@ Following Casey Muratori's [Handmade Hero](https://handmadehero.org) series, lin
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![Windows](https://img.shields.io/badge/Win32-0078D6?style=flat-square&logo=windows&logoColor=white)
 ![MSVC](https://img.shields.io/badge/MSVC-5C2D91?style=flat-square&logo=visualstudio&logoColor=white)
-![Day](https://img.shields.io/badge/day-001-orange?style=flat-square)
+![Day](https://img.shields.io/badge/day-002-orange?style=flat-square)
 
 </div>
 
@@ -47,31 +47,56 @@ Output goes to the `build/` folder:
 ..\build\win32_handmade.exe
 ```
 
+## 🐞 Debugging
+
+Visual Studio is used only as a debugger; there is no project file. Open the executable directly:
+
+```bat
+devenv build\win32_handmade.exe
+```
+
+Press **F11** to start and stop at the first line of `WinMain`. Saving the solution on exit puts the `.sln` next to the executable in `build/`, so it stays out of git.
+
 ## 📅 Progress
 
 | Day | Title | Status |
 |:---:|-------|:------:|
 | 001 | Setting Up the Windows Build | ✅ |
-| 002 | Opening a Win32 Window | ⏳ |
+| 002 | Opening a Win32 Window | ✅ |
+| 003 | Allocating a Back Buffer | ⏳ |
 
 ## 🎨 Code Style
 
 Close to Casey's style, enforced automatically by `.clang-format`:
 
 ```cpp
-int CALLBACK
-WinMain(HINSTANCE hInstance,
-        HINSTANCE hPrevInstance,
-        LPSTR lpCmdLine,
-        int nShowCmd)
+LRESULT CALLBACK
+MainWindowCallback(HWND Window,
+                   UINT Message,
+                   WPARAM WParam,
+                   LPARAM LParam)
 {
-    return 0;
+    LRESULT Result = 0;
+
+    switch(Message)
+    {
+        case WM_SIZE:
+        {
+            OutputDebugStringA("WM_SIZE\n");
+        }
+        break;
+    }
+
+    return Result;
 }
 ```
 
 - 4-space indentation
 - Braces on their own line (Allman)
 - Return type on its own line in function definitions
+- One parameter per line
+- `case` labels indented inside `switch`
+- No space before parentheses: `if(...)`, `switch(...)`, `for(...)`
 
 ---
 
