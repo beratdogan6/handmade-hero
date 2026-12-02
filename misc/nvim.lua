@@ -68,65 +68,36 @@ local function handmade_build()
 		vim.notify("Kaydedilmemis degisiklik var, diskteki hali derleniyor", vim.log.levels.WARN)
 	end
 
-	-- Alttaki derleme penceresini ac, imleci koddan alma
-	local function show_window()
-		vim.cmd("botright copen 12")
-		vim.cmd("wincmd p")
-	end
-
-	vim.fn.setqflist({}, " ", { title = "handmade build", lines = { "Derleniyor..." }, efm = "%m" })
-	show_window()
-
 	-- gsub iki deger dondurur, parantez sadece ilkini alir
 	local bat = (build_bat:gsub("/", "\\"))
-	local started = vim.uv.hrtime()
+	local lines = vim.fn.systemlist({ "cmd", "/c", bat })
+	vim.fn.setqflist({}, " ", { title = "handmade build", lines = lines, efm = msvc_efm })
 
-	-- Arka planda derle: bu surede Neovim donmaz
-	-- 2>&1: cl'in stderr'ini stdout'a kat, satirlar ekrandaki sirayla gelsin
-	vim.system({ "cmd", "/c", bat, "2>&1" }, { text = true }, function(result)
-		vim.schedule(function()
-			local output = result.stdout or ""
-			local lines = vim.split(output:gsub("\r", ""), "\n", { trimempty = true })
+	local errors, warnings = 0, 0
+	for _, item in ipairs(vim.fn.getqflist()) do
+		if item.valid == 1 and item.type == "e" then
+			errors = errors + 1
+		elseif item.valid == 1 and item.type == "w" then
+			warnings = warnings + 1
+		end
+	end
+	-- Linker hatalari (LNK...) dosya/satir icermez, onlari metinden yakala
+	for _, line in ipairs(lines) do
+		if line:match(" error LNK%d+") or line:match("fatal error") then
+			errors = errors + 1
+		end
+	end
 
-			-- cl'in tam ciktisi; hata/uyari satirlari tiklanabilir
-			vim.fn.setqflist({}, "r", { title = "handmade build", lines = lines, efm = msvc_efm })
-
-			local errors, warnings = 0, 0
-			for _, item in ipairs(vim.fn.getqflist()) do
-				if item.valid == 1 and item.type == "e" then
-					errors = errors + 1
-				elseif item.valid == 1 and item.type == "w" then
-					warnings = warnings + 1
-				end
-			end
-			-- Linker hatalari (LNK...) dosya/satir icermez, onlari metinden yakala
-			for _, line in ipairs(lines) do
-				if line:match(" error LNK%d+") or line:match("fatal error") then
-					errors = errors + 1
-				end
-			end
-
-			local seconds = (vim.uv.hrtime() - started) / 1e9
-			local msg
-			if errors > 0 then
-				msg = ("Build FAILED: %d hata, %d uyari (%.2fs)"):format(errors, warnings, seconds)
-			else
-				msg = ("Build OK: %d uyari (%.2fs)"):format(warnings, seconds)
-			end
-			-- Ozeti listenin sonuna ekle
-			vim.fn.setqflist({}, "a", { lines = { "", "==== " .. msg .. " ====" }, efm = "%m" })
-			vim.notify(msg, errors > 0 and vim.log.levels.ERROR or vim.log.levels.INFO)
-
-			show_window()
-			-- Pencerede en alta (ozete) kaydir
-			local qf = vim.fn.getqflist({ winid = 0 }).winid
-			if qf ~= 0 then
-				vim.api.nvim_win_call(qf, function()
-					vim.cmd("normal! G")
-				end)
-			end
-		end)
-	end)
+	if errors > 0 then
+		vim.notify(("Build FAILED: %d hata, %d uyari"):format(errors, warnings), vim.log.levels.ERROR)
+		vim.cmd("botright copen")
+	elseif warnings > 0 then
+		vim.notify(("Build OK: %d uyari"):format(warnings), vim.log.levels.WARN)
+		vim.cmd("botright copen")
+	else
+		vim.notify("Build OK", vim.log.levels.INFO)
+		vim.cmd("cclose")
+	end
 end
 
 local function handmade_run()
