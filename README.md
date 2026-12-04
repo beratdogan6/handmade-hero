@@ -8,7 +8,7 @@ Following Casey Muratori's [Handmade Hero](https://handmadehero.org) series, lin
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![Windows](https://img.shields.io/badge/Win32-0078D6?style=flat-square&logo=windows&logoColor=white)
 ![MSVC](https://img.shields.io/badge/MSVC-5C2D91?style=flat-square&logo=visualstudio&logoColor=white)
-![Day](https://img.shields.io/badge/day-002-orange?style=flat-square)
+![Day](https://img.shields.io/badge/day-003-orange?style=flat-square)
 
 </div>
 
@@ -65,7 +65,7 @@ Each finished day is tagged (`day-001`, `day-002`, ...). Click a day to browse t
 |:---:|-------|:------:|:-------:|
 | [001](https://github.com/beratdogan6/handmade-hero/tree/day-001) | Setting Up the Windows Build | ✅ | [diff](https://github.com/beratdogan6/handmade-hero/compare/deb7e18...day-001) |
 | [002](https://github.com/beratdogan6/handmade-hero/tree/day-002) | Opening a Win32 Window | ✅ | [diff](https://github.com/beratdogan6/handmade-hero/compare/day-001...day-002) |
-| 003 | Allocating a Back Buffer | ⏳ | |
+| [003](https://github.com/beratdogan6/handmade-hero/tree/day-003) | Allocating a Back Buffer | ✅ | [diff](https://github.com/beratdogan6/handmade-hero/compare/day-002...day-003) |
 
 ## 🎨 Code Style
 
