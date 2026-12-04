@@ -1,7 +1,7 @@
-# Derleme ciktilari
+# Build output
 build/
 
-# Visual Studio / debugger kalintilari
+# Visual Studio / debugger leftovers
 *.obj
 *.pdb
 *.ilk

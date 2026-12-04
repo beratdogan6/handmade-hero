@@ -3,19 +3,19 @@ IndentWidth: 4
 TabWidth: 4
 UseTab: Never
 
-# { her zaman alt satira (fonksiyon, if, for, struct...)
+# Braces always on their own line (functions, if, for, struct...)
 BreakBeforeBraces: Allman
 
-# Fonksiyon tanimlarinda donus tipi ayri satirda (int CALLBACK \n WinMain(...))
+# Return type on its own line in function definitions (int CALLBACK \n WinMain(...))
 BreakAfterReturnType: AllDefinitions
 
-# Parametreler her zaman ayri satirda, hizali (sigsa bile)
+# One parameter per line, aligned (even if they would fit on one line)
 BinPackParameters: AlwaysOnePerLine
 BinPackArguments: false
 AlignAfterOpenBracket: Align
 
-# switch icinde case'ler bir kademe iceride
+# Indent case labels inside switch
 IndentCaseLabels: true
 
-# switch(x), if(x), for(...) : parantezden once bosluk yok
+# switch(x), if(x), for(...): no space before parentheses
 SpaceBeforeParens: Never

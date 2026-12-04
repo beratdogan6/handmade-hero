@@ -20,7 +20,7 @@ end
 
 local patterns = { "*.cpp", "*.h" }
 
--- :e yeni_dosya.cpp gibi diskte henuz olmayan dosyalar
+-- Files that don't exist on disk yet, e.g. :e new_file.cpp
 vim.api.nvim_create_autocmd("BufNewFile", {
 	group = group,
 	pattern = patterns,
@@ -29,8 +29,8 @@ vim.api.nvim_create_autocmd("BufNewFile", {
 	end,
 })
 
--- Dosya gezgini (snacks explorer 'a') dosyayi once diskte bos olarak olusturur,
--- bu yuzden BufNewFile tetiklenmez: bos dosya acilinca da header ekle.
+-- File explorers (e.g. snacks explorer 'a') create an empty file on disk first,
+-- so BufNewFile never fires: also add the header when an empty file is opened.
 vim.api.nvim_create_autocmd("BufReadPost", {
 	group = group,
 	pattern = patterns,
@@ -43,32 +43,32 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 -- ==========================================================
--- Build / Run kisayollari
---   <leader>hb  code\build.bat'i calistir, hatalar quickfix listesine
---   <leader>hr  build\win32_handmade.exe'yi calistir
+-- Build / Run keymaps
+--   <leader>hb  run code\build.bat, errors go to the quickfix list
+--   <leader>hr  run build\win32_handmade.exe
 -- ==========================================================
 
--- Proje koku: bu dosya misc\ icinde, bir ust klasor
+-- Project root: this file lives in misc\, so go one folder up
 local root = vim.fs.dirname(vim.fs.dirname(vim.fs.normalize(debug.getinfo(1, "S").source:sub(2))))
 local build_bat = root .. "/code/build.bat"
 local exe = root .. "/build/win32_handmade.exe"
 
--- cl hata formati:  C:\...\win32_handmade.cpp(18): error C2065: 'x': undeclared identifier
+-- cl diagnostic format:  C:\...\win32_handmade.cpp(18): error C2065: 'x': undeclared identifier
 local msvc_efm = table.concat({
 	"%f(%l\\,%c): %t%*[^ ] %m",
 	"%f(%l): %t%*[^ ] %m",
 }, ",")
 
 local function handmade_build()
-	-- Kaydetmeden derlersen diskteki eski hali derlenir: sadece uyar, kendiliginden kaydetme
+	-- Unsaved buffers mean the old version on disk gets built: only warn, never save automatically
 	local unsaved = vim.tbl_filter(function(b)
 		return b.listed == 1 and b.name ~= ""
 	end, vim.fn.getbufinfo({ bufmodified = 1 }))
 	if #unsaved > 0 then
-		vim.notify("Kaydedilmemis degisiklik var, diskteki hali derleniyor", vim.log.levels.WARN)
+		vim.notify("Unsaved changes: building the version on disk", vim.log.levels.WARN)
 	end
 
-	-- gsub iki deger dondurur, parantez sadece ilkini alir
+	-- gsub returns two values; the parentheses keep only the first
 	local bat = (build_bat:gsub("/", "\\"))
 	local lines = vim.fn.systemlist({ "cmd", "/c", bat })
 	vim.fn.setqflist({}, " ", { title = "handmade build", lines = lines, efm = msvc_efm })
@@ -81,7 +81,7 @@ local function handmade_build()
 			warnings = warnings + 1
 		end
 	end
-	-- Linker hatalari (LNK...) dosya/satir icermez, onlari metinden yakala
+	-- Linker errors (LNK...) have no file/line, so catch them from the raw text
 	for _, line in ipairs(lines) do
 		if line:match(" error LNK%d+") or line:match("fatal error") then
 			errors = errors + 1
@@ -89,10 +89,10 @@ local function handmade_build()
 	end
 
 	if errors > 0 then
-		vim.notify(("Build FAILED: %d hata, %d uyari"):format(errors, warnings), vim.log.levels.ERROR)
+		vim.notify(("Build FAILED: %d error(s), %d warning(s)"):format(errors, warnings), vim.log.levels.ERROR)
 		vim.cmd("botright copen")
 	elseif warnings > 0 then
-		vim.notify(("Build OK: %d uyari"):format(warnings), vim.log.levels.WARN)
+		vim.notify(("Build OK: %d warning(s)"):format(warnings), vim.log.levels.WARN)
 		vim.cmd("botright copen")
 	else
 		vim.notify("Build OK", vim.log.levels.INFO)
@@ -102,7 +102,7 @@ end
 
 local function handmade_run()
 	if vim.fn.filereadable(exe) == 0 then
-		vim.notify("Once derle (<leader>hb): " .. exe .. " yok", vim.log.levels.WARN)
+		vim.notify("Build first (<leader>hb): " .. exe .. " not found", vim.log.levels.WARN)
 		return
 	end
 	vim.fn.jobstart({ exe }, { cwd = vim.fs.dirname(exe), detach = true })
@@ -111,7 +111,7 @@ end
 vim.keymap.set("n", "<leader>hb", handmade_build, { desc = "Handmade: Build (build.bat)" })
 vim.keymap.set("n", "<leader>hr", handmade_run, { desc = "Handmade: Run exe" })
 
--- which-key'de <leader>h grubuna isim ver (which-key yoksa sessizce gec)
+-- Name the <leader>h group in which-key (silently skipped if which-key is missing)
 pcall(function()
 	require("which-key").add({ { "<leader>h", group = "handmade" } })
 end)
