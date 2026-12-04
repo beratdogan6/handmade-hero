@@ -59,11 +59,13 @@ Press **F11** to start and stop at the first line of `WinMain`. Saving the solut
 
 ## 📅 Progress
 
-| Day | Title | Status |
-|:---:|-------|:------:|
-| 001 | Setting Up the Windows Build | ✅ |
-| 002 | Opening a Win32 Window | ✅ |
-| 003 | Allocating a Back Buffer | ⏳ |
+Each finished day is tagged (`day-001`, `day-002`, ...). Click a day to browse the code as it was at the end of that episode, or **Changes** to see what that day added.
+
+| Day | Title | Status | Changes |
+|:---:|-------|:------:|:-------:|
+| [001](https://github.com/beratdogan6/handmade-hero/tree/day-001) | Setting Up the Windows Build | ✅ | [diff](https://github.com/beratdogan6/handmade-hero/compare/deb7e18...day-001) |
+| [002](https://github.com/beratdogan6/handmade-hero/tree/day-002) | Opening a Win32 Window | ✅ | [diff](https://github.com/beratdogan6/handmade-hero/compare/day-001...day-002) |
+| 003 | Allocating a Back Buffer | ⏳ | |
 
 ## 🎨 Code Style
 
